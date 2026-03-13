@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join FOCUS AMU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header with Navigation -->
+    <header>
+        <h1>FOCUS AMU</h1>
+        
+        <!-- FIXED: Added the Mobile Menu Icon (was missing) -->
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <nav>
+            <!-- FIXED: Added id="nav-list" so the script can find it -->
+            <ul id="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#programs">Programs</a></li>
+                <li><a href="join.html" style="color: var(--accent-color);">Join</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Join Form Section -->
+    <section id="join" style="margin-top: 60px;">
+        <div class="section-title">
+            <h2>Join the Fellowship</h2>
+        </div>
+        <div class="join-container">
+            <p style="text-align: center; margin-bottom: 20px;">We are excited to welcome you! Please fill out the form below.</p>
+            
+            <form action="join.php" method="POST" id="joinForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+               <div class="form-group">
+             <label for="phone">Phone Number</label>
+         <!-- Changed type="email" to type="tel" and name="email" to name="phone" -->
+           <input type="tel" id="phone" name="phone" placeholder="e.g. 0911..." required>
+       </div>
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" name="department" placeholder="e.g. Computer Science" required>
+                </div>
+                <div class="form-group">
+                    <label for="year">Study Year</label>
+                    <select id="year" name="year">
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                        <option value="5">5th Year+</option>
+                    </select>
+                </div>
+                
+                <!-- FIXED: Changed <a> to <button type="submit"> -->
+                <button type="submit" class="btn btn-full">Join Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 FOCUS AMU | Arba Minch University</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- Mobile Menu Toggle Logic ---
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list'); // Fixed ID reference
+        const navLinks = document.querySelectorAll('nav a');
+
+        if(mobileMenu) { 
+            mobileMenu.addEventListener('click', () => {
+                navList.classList.toggle('active');
+                const icon = mobileMenu.querySelector('i');
+                if(navList.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navList.classList.remove('active');
+                    mobileMenu.querySelector('i').classList.remove('fa-times');
+                    mobileMenu.querySelector('i').classList.add('fa-bars');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
